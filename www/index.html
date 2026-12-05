@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logística Integral Perú</title>
+</head>
+<body>
+
+    <h1>Logística Integral Perú</h1>
+
+    <h2>Sistema de gestión de envíos</h2>
+
+    <p>Consulta la información y el estado de los envíos registrados.</p>
+
+    <h2>Resumen de envíos</h2>
+
+    <p>Total: <span id="total">0</span></p>
+    <p>Entregados: <span id="entregados">0</span></p>
+    <p>En tránsito: <span id="transito">0</span></p>
+    <p>Pendientes: <span id="pendientes">0</span></p>
+
+    <h2>Consulta de envíos</h2>
+
+    <a href="envios.php">Consultar registros en JSON</a>
+
+    <p id="mensaje"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Cliente</th>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Peso (kg)</th>
+                <th>Costo (S/)</th>
+                <th>Estado</th>
+                <th>Fecha de envío</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabla-envios"></tbody>
+    </table>
+
+    <script>
+        async function cargarEnvios() {
+            try {
+                const respuesta = await fetch("envios.php");
+
+                if (!respuesta.ok) {
+                    throw new Error("Error al consultar los envíos");
+                }
+
+                const envios = await respuesta.json();
+
+                const tabla = document.getElementById("tabla-envios");
+
+                tabla.innerHTML = "";
+
+                let entregados = 0;
+                let transito = 0;
+                let pendientes = 0;
+
+                envios.forEach(envio => {
+                    const fila = document.createElement("tr");
+
+                    const datos = [
+                        envio.id,
+                        envio.codigo,
+                        envio.cliente,
+                        envio.origen,
+                        envio.destino,
+                        envio.peso,
+                        envio.costo,
+                        envio.estado,
+                        envio.fecha_envio
+                    ];
+
+                    datos.forEach(dato => {
+                        const celda = document.createElement("td");
+                        celda.textContent = dato;
+                        fila.appendChild(celda);
+                    });
+
+                    tabla.appendChild(fila);
+
+                    if (envio.estado === "Entregado") {
+                        entregados++;
+                    } else if (envio.estado === "En tránsito") {
+                        transito++;
+                    } else if (envio.estado === "Pendiente") {
+                        pendientes++;
+                    }
+                });
+
+                document.getElementById("total").textContent = envios.length;
+                document.getElementById("entregados").textContent = entregados;
+                document.getElementById("transito").textContent = transito;
+                document.getElementById("pendientes").textContent = pendientes;
+
+            } catch (error) {
+                document.getElementById("mensaje").textContent =
+                    "No se pudieron cargar los envíos.";
+
+                console.error(error);
+            }
+        }
+
+        cargarEnvios();
+    </script>
+
+</body>
+</html>
