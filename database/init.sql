@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 USE logistica_db;
 
 CREATE TABLE IF NOT EXISTS envios (
@@ -10,9 +12,10 @@ CREATE TABLE IF NOT EXISTS envios (
     costo DECIMAL(10,2),
     estado VARCHAR(30),
     fecha_envio DATE
-);
+) DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_0900_ai_ci;
 
-INSERT INTO envios 
+INSERT INTO envios
 (codigo, cliente, origen, destino, peso, costo, estado, fecha_envio)
 VALUES
 ('ENV001', 'Comercial Sur', 'Arequipa', 'Lima', 25, 150, 'Entregado', '2026-11-20'),
