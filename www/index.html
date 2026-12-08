@@ -1,115 +1,102 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Logística Integral Perú</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="app.js" defer></script>
 </head>
 <body>
 
-    <h1>Logística Integral Perú</h1>
+    <header class="header">
+        <div class="container">
+            <h1>Logística Integral Perú</h1>
+            <p>Sistema de gestión de envíos</p>
+        </div>
+    </header>
 
-    <h2>Sistema de gestión de envíos</h2>
+    <main class="container">
 
-    <p>Consulta la información y el estado de los envíos registrados.</p>
+        <section class="introduccion">
+            <h2>Panel de control</h2>
+            <p>Consulta y seguimiento de los envíos registrados.</p>
+        </section>
 
-    <h2>Resumen de envíos</h2>
+        <section class="indicadores"
+                 aria-label="Resumen de envíos">
 
-    <p>Total: <span id="total">0</span></p>
-    <p>Entregados: <span id="entregados">0</span></p>
-    <p>En tránsito: <span id="transito">0</span></p>
-    <p>Pendientes: <span id="pendientes">0</span></p>
+            <article class="tarjeta total">
+                <h3>Total de envíos</h3>
+                <span id="total">0</span>
+            </article>
 
-    <h2>Consulta de envíos</h2>
+            <article class="tarjeta entregados">
+                <h3>Entregados</h3>
+                <span id="entregados">0</span>
+            </article>
 
-    <a href="envios.php">Consultar registros en JSON</a>
+            <article class="tarjeta transito">
+                <h3>En tránsito</h3>
+                <span id="transito">0</span>
+            </article>
 
-    <p id="mensaje"></p>
+            <article class="tarjeta pendientes">
+                <h3>Pendientes</h3>
+                <span id="pendientes">0</span>
+            </article>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Código</th>
-                <th>Cliente</th>
-                <th>Origen</th>
-                <th>Destino</th>
-                <th>Peso (kg)</th>
-                <th>Costo (S/)</th>
-                <th>Estado</th>
-                <th>Fecha de envío</th>
-            </tr>
-        </thead>
+        </section>
 
-        <tbody id="tabla-envios"></tbody>
-    </table>
+        <section class="panel">
 
-    <script>
-        async function cargarEnvios() {
-            try {
-                const respuesta = await fetch("envios.php");
+            <div class="panel-header">
+                <h2>Consulta de envíos</h2>
 
-                if (!respuesta.ok) {
-                    throw new Error("Error al consultar los envíos");
-                }
+                <a class="boton"
+                   href="envios.php"
+                   target="_blank"
+                   rel="noopener">
+                    Consultar JSON
+                </a>
+            </div>
 
-                const envios = await respuesta.json();
+            <p id="mensaje" role="status"></p>
 
-                const tabla = document.getElementById("tabla-envios");
+            <div class="tabla-contenedor">
 
-                tabla.innerHTML = "";
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th>Origen</th>
+                            <th>Destino</th>
+                            <th>Peso (kg)</th>
+                            <th>Costo (S/)</th>
+                            <th>Estado</th>
+                            <th>Fecha de envío</th>
+                        </tr>
+                    </thead>
 
-                let entregados = 0;
-                let transito = 0;
-                let pendientes = 0;
+                    <tbody id="tabla-envios"></tbody>
+                </table>
 
-                envios.forEach(envio => {
-                    const fila = document.createElement("tr");
+            </div>
 
-                    const datos = [
-                        envio.id,
-                        envio.codigo,
-                        envio.cliente,
-                        envio.origen,
-                        envio.destino,
-                        envio.peso,
-                        envio.costo,
-                        envio.estado,
-                        envio.fecha_envio
-                    ];
+        </section>
 
-                    datos.forEach(dato => {
-                        const celda = document.createElement("td");
-                        celda.textContent = dato;
-                        fila.appendChild(celda);
-                    });
+    </main>
 
-                    tabla.appendChild(fila);
-
-                    if (envio.estado === "Entregado") {
-                        entregados++;
-                    } else if (envio.estado === "En tránsito") {
-                        transito++;
-                    } else if (envio.estado === "Pendiente") {
-                        pendientes++;
-                    }
-                });
-
-                document.getElementById("total").textContent = envios.length;
-                document.getElementById("entregados").textContent = entregados;
-                document.getElementById("transito").textContent = transito;
-                document.getElementById("pendientes").textContent = pendientes;
-
-            } catch (error) {
-                document.getElementById("mensaje").textContent =
-                    "No se pudieron cargar los envíos.";
-
-                console.error(error);
-            }
-        }
-
-        cargarEnvios();
-    </script>
+    <footer>
+        Logística Integral Perú | Sistema de gestión de envíos
+    </footer>
 
 </body>
 </html>
